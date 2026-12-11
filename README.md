@@ -1,6 +1,6 @@
 # Previsione dei guasti degli hard disk dai dati SMART
 
-Progetto del corso di Machine Learning (UNISA, a.a. 2025-26).
+Progetto del corso di Machine Learning (UNISA, a.a. 2026-27).
 
 **Domanda:** dato lo stato di un disco e la sua evoluzione recente, qual è la probabilità che si guasti entro 30 giorni? E quali dischi conviene sostituire questa settimana, dato il costo di una sostituzione rispetto a quello di un guasto?
 
