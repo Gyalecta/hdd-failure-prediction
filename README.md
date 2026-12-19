@@ -1,0 +1,64 @@
+# HDD Failure Prediction
+
+Stimare la **probabilità che un hard disk si guasti nei prossimi 30 giorni** a partire dai suoi dati SMART.
+
+Progetto per il corso di **Machine Learning**, A.A. 2025-26 (Prof. Giuseppe Polese, Prof.ssa Loredana Caruccio).
+
+## Il problema
+
+In un data center con centinaia di migliaia di dischi i guasti sono inevitabili. Ogni guasto improvviso comporta rischio di perdita di dati, ricostruzioni RAID e interventi non pianificati. Prevedere quali dischi stanno per guastarsi permette di sostituirli **prima** che si rompano.
+
+Il task è modellato come una **classificazione binaria con output probabilistico**: per ogni disco, in un dato giorno, il modello stima la probabilità che il disco si guasti entro i 30 giorni successivi.
+
+## Dataset
+
+[Backblaze Hard Drive Test Data](https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data)
+
+| | |
+|---|---|
+| Periodo | Q3 2025 – Q2 2026 |
+| File | 367 CSV giornalieri (~48 GB decompressi) |
+| Dischi | ~350.000 al giorno |
+| Colonne | 197: identificativi (`serial_number`, `model`, `capacity_bytes`, ...), `failure` e 186 attributi SMART (`smart_N_raw` / `smart_N_normalized`) |
+
+Il dataset presenta due sfide principali:
+
+- **classi estremamente sbilanciate**: pochi guasti al giorno su centinaia di migliaia di dischi;
+- **molti valori mancanti**: più della metà degli attributi SMART è quasi sempre vuota, perché ogni produttore registra attributi diversi.
+
+> **I dati non sono inclusi nel repository.** Scarica i file trimestrali e mettili in `data/raw/`:
+> `data_Q3_2025.zip`, `data_Q4_2025.zip`, `data_Q1_2026.zip`, `data_Q2_2026.zip`
+
+## Struttura del progetto
+
+```
+hdd-failure-prediction/
+├── data/
+│   ├── raw/          zip originali Backblaze (non versionati)
+│   ├── interim/      dati convertiti in Parquet (non versionati)
+│   └── processed/    dataset finale per il training (non versionato)
+├── notebooks/        analisi esplorativa e valutazione dei modelli
+├── src/hdd/          codice della pipeline
+├── reports/figures/  grafici per report e presentazione
+├── models/           modelli addestrati (non versionati)
+└── docs/             report e presentazione
+```
+
+## Setup
+
+Requisiti: Python 3.12.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Pipeline
+
+_In sviluppo._
+
+## Autori
+
+- Domenico Avino
+- Simone Boccia
