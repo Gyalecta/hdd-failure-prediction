@@ -17,7 +17,7 @@ Il task è modellato come una **classificazione binaria con output probabilistic
 | | |
 |---|---|
 | Periodo | Q3 2025 – Q2 2026 |
-| File | 367 CSV giornalieri (~48 GB decompressi) |
+| File | 365 CSV giornalieri (~48 GB decompressi) |
 | Dischi | ~350.000 al giorno |
 | Colonne | 197: identificativi (`serial_number`, `model`, `capacity_bytes`, ...), `failure` e 186 attributi SMART (`smart_N_raw` / `smart_N_normalized`) |
 
@@ -52,6 +52,7 @@ Requisiti: Python 3.12.
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+pip install -e .
 ```
 
 ## Pipeline

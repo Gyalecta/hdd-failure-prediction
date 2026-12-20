@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hdd"
+version = "0.1.0"
+description = "Predizione dei guasti HDD entro 30 giorni dai dati SMART Backblaze"
+requires-python = ">=3.12"
+
+[tool.setuptools.packages.find]
+where = ["src"]

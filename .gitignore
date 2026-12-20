@@ -14,3 +14,4 @@ data/processed/*
 !data/processed/.gitkeep
 models/*
 !models/.gitkeep
+src/hdd.egg-info/
