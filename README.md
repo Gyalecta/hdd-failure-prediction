@@ -2,7 +2,7 @@
 
 Stimare la **probabilità che un hard disk si guasti nei prossimi 30 giorni** a partire dai suoi dati SMART.
 
-Progetto per il corso di **Machine Learning**, A.A. 2025-26 (Prof. Giuseppe Polese, Prof.ssa Loredana Caruccio).
+Progetto per il corso di **Machine Learning**, A.A. 2026-27 (Prof. Giuseppe Polese, Prof.ssa Loredana Caruccio).
 
 ## Il problema
 
