@@ -60,6 +60,7 @@ pip install -e .
 1. `python -m hdd.ingest`: converte i CSV negli zip in un Parquet al giorno (solo HDD e colonne scelte)
 2. `python -m hdd.label`: crea la tabella dei dischi e controlla l'etichetta a 30 giorni
 3. `python -m hdd.campione`: crea un campione piccolo per l'EDA
+4. `python -m hdd.preprocess`: pulisce i dati, aggiunge l'etichetta e salva un Parquet al giorno in `data/interim/puliti/`
 
 _Il resto è in sviluppo._
 
