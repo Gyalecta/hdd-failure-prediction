@@ -61,6 +61,7 @@ pip install -e .
 2. `python -m hdd.label`: crea la tabella dei dischi e controlla l'etichetta a 30 giorni
 3. `python -m hdd.campione`: crea un campione piccolo per l'EDA
 4. `python -m hdd.preprocess`: pulisce i dati, aggiunge l'etichetta e salva un Parquet al giorno in `data/interim/puliti/`
+5. `python -m hdd.features`: aggiunge le variazioni a 7 e 30 giorni dei contatori e salva in `data/interim/feature/`
 
 _Il resto è in sviluppo._
 

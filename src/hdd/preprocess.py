@@ -28,6 +28,17 @@ MISURE = ["smart_1_normalized", "smart_2_raw", "smart_3_raw", "smart_7_normalize
 COLONNE_SMART = CONTATORI + MISURE
 FEATURE_NUMERICHE = COLONNE_SMART + ["capacity_tb"]
 
+# Contatori di cui guardiamo anche la variazione a 7 e 30 giorni (calcolata in features.py)
+ATTRIBUTI_VARIAZIONE = ["smart_4_raw", "smart_5_raw", "smart_187_raw",
+                        "smart_188_raw", "smart_197_raw", "smart_198_raw"]
+VARIAZIONI = []
+for n in ATTRIBUTI_VARIAZIONE:
+    VARIAZIONI.append(n.replace("_raw", "_var7"))
+    VARIAZIONI.append(n.replace("_raw", "_var30"))
+
+# Tutte le feature numeriche che diamo ai modelli
+FEATURE_MODELLO = FEATURE_NUMERICHE + VARIAZIONI
+
 # Attributi che contengono più contatori da 16 bit nello stesso numero
 CODIFICATI = ["smart_22_raw", "smart_188_raw"]
 
@@ -60,7 +71,7 @@ def pulisci(df):
 
 def calcola_mediane(train):
     """Mediana di ogni feature per ogni produttore."""
-    gruppi = train.groupby("produttore")[FEATURE_NUMERICHE]
+    gruppi = train.groupby("produttore")[FEATURE_MODELLO]
     mediane = gruppi.median()
 
     # se quasi nessun disco del produttore registra l'attributo la mediana
@@ -74,17 +85,22 @@ def riempi_mancanti(df, mediane):
     df = df.copy()
     for produttore in mediane.index:
         righe = df["produttore"] == produttore
-        df.loc[righe, FEATURE_NUMERICHE] = (
-            df.loc[righe, FEATURE_NUMERICHE].fillna(mediane.loc[produttore])
+        df.loc[righe, FEATURE_MODELLO] = (
+            df.loc[righe, FEATURE_MODELLO].fillna(mediane.loc[produttore])
         )
     return df
 
 
+def logaritmo(x):
+    """log(1 + x) che funziona anche con i numeri negativi (le variazioni possono esserlo)."""
+    return np.sign(x) * np.log1p(np.abs(x))
+
+
 def crea_trasformazioni():
     """Logaritmo e standardizzazione, per i modelli sensibili alla scala."""
-    logaritmo = FunctionTransformer(np.log1p, feature_names_out="one-to-one")
+    log = FunctionTransformer(logaritmo, feature_names_out="one-to-one")
     return ColumnTransformer([
-        ("contatori", make_pipeline(logaritmo, StandardScaler()), CONTATORI),
+        ("contatori", make_pipeline(log, StandardScaler()), CONTATORI + VARIAZIONI),
         ("misure", StandardScaler(), MISURE + ["capacity_tb"]),
         ("produttore", OneHotEncoder(), ["produttore"]),
     ])
