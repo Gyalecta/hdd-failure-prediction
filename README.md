@@ -62,6 +62,9 @@ pip install -e .
 3. `python -m hdd.campione`: crea un campione piccolo per l'EDA
 4. `python -m hdd.preprocess`: pulisce i dati, aggiunge l'etichetta e salva un Parquet al giorno in `data/interim/puliti/`
 5. `python -m hdd.features`: aggiunge le variazioni a 7 e 30 giorni dei contatori e salva in `data/interim/feature/`
+6. `python -m hdd.split`: crea `train.parquet`, `val.parquet` e `test.parquet` in `data/processed/`, divisi per disco e per periodo
+
+I notebook in `notebooks/` contengono le analisi: `01` audit delle colonne, `02` EDA, `03` split e baseline.
 
 _Il resto è in sviluppo._
 
