@@ -67,7 +67,16 @@ pip install -e .
 
 I notebook in `notebooks/` contengono le analisi: `01` audit delle colonne, `02` EDA, `03` split e baseline, `04` Naive Bayes e Decision Tree, `05` tecniche per lo sbilanciamento, `06` Random Forest e Gradient Boosting, `07` calibrazione e soglia, `08` analisi degli errori e test finale.
 
-_Il resto è in sviluppo._
+## Risultati
+
+Il modello finale è una Random Forest con le probabilità calibrate. Segnaliamo un disco quando la probabilità di guasto è almeno del 9%.
+
+| | PR-AUC | Precision | Recall | Dischi vicini al guasto trovati |
+|---|---|---|---|---|
+| Validation (febbraio-marzo 2026) | 0,171 | 0,23 | 0,32 | 113 su 253 |
+| Test (aprile-maggio 2026) | 0,184 | 0,24 | 0,38 | 139 su 266 |
+
+Il test è stato usato una volta sola, con modello e soglia già scelti. Un modello che va a caso avrebbe una PR-AUC di circa 0,001.
 
 ## Autori
 

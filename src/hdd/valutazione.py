@@ -1,6 +1,7 @@
 """Funzioni per valutare i modelli, uguali per tutti così i risultati sono confrontabili."""
 import numpy as np
-from sklearn.metrics import average_precision_score, precision_recall_curve, roc_auc_score
+from sklearn.metrics import (average_precision_score, f1_score, precision_recall_curve,
+                             precision_score, recall_score, roc_auc_score)
 
 
 def soglia_migliore(y, punteggi):
@@ -13,17 +14,12 @@ def soglia_migliore(y, punteggi):
 
 def valuta(y, punteggi, soglia):
     """Metriche di un modello. Un disco è segnalato se il punteggio è >= soglia."""
-    y = np.asarray(y)
-    segnalati = np.asarray(punteggi) >= soglia
-    trovati = (segnalati & (y == 1)).sum()
-
-    precision = trovati / max(segnalati.sum(), 1)
-    recall = trovati / (y == 1).sum()
+    segnalati = punteggi >= soglia
     return {
         "PR-AUC": average_precision_score(y, punteggi),
         "ROC-AUC": roc_auc_score(y, punteggi),
-        "precision": precision,
-        "recall": recall,
-        "F1": 2 * precision * recall / max(precision + recall, 1e-12),
+        "precision": precision_score(y, segnalati, zero_division=0),
+        "recall": recall_score(y, segnalati),
+        "F1": f1_score(y, segnalati),
         "segnalati": segnalati.sum(),
     }

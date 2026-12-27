@@ -98,7 +98,7 @@ def logaritmo(x):
 
 def crea_trasformazioni():
     """Logaritmo e standardizzazione, per i modelli sensibili alla scala."""
-    log = FunctionTransformer(logaritmo, feature_names_out="one-to-one")
+    log = FunctionTransformer(logaritmo)
     return ColumnTransformer([
         ("contatori", make_pipeline(log, StandardScaler()), CONTATORI + VARIAZIONI),
         ("misure", StandardScaler(), MISURE + ["capacity_tb"]),
