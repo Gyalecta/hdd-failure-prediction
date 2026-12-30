@@ -40,8 +40,7 @@ hdd-failure-prediction/
 ├── notebooks/        analisi esplorativa e valutazione dei modelli
 ├── src/hdd/          codice della pipeline
 ├── reports/figures/  grafici per report e presentazione
-├── models/           modelli addestrati (non versionati)
-└── docs/             report e presentazione
+└── models/           modelli addestrati (non versionati)
 ```
 
 ## Setup
