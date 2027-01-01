@@ -12,8 +12,11 @@ GIORNI = 30
 DISCHI_PATH = config.INTERIM_DIR / "dischi.parquet"
 
 
-def crea_tabella_dischi():
-    """Crea una tabella con una riga per disco: primo giorno, ultimo giorno, guasto sì/no."""
+def crea_tabella_dischi(data_fine="2026-06-30"):
+    """Crea una tabella con una riga per disco: primo giorno, ultimo giorno, guasto sì/no.
+
+    Con data_fine si ignora tutto quello che succede dopo quel giorno.
+    """
     query = f"""
         SELECT serial_number,
                min(model) AS model,
@@ -21,6 +24,7 @@ def crea_tabella_dischi():
                max(date) AS ultima_data,
                min(CASE WHEN failure = 1 THEN date END) AS data_guasto
         FROM read_parquet('{DAILY_DIR}/*.parquet')
+        WHERE date <= DATE '{data_fine}'
         GROUP BY serial_number
         ORDER BY serial_number
     """

@@ -12,12 +12,12 @@ from hdd.label import DISCHI_PATH
 
 SEED = 42
 
-# Tra training e validation saltiamo gennaio: le etichette di dicembre dipendono
-# dai guasti dei 30 giorni dopo, che non devono cadere nella validation
+# Tra un gruppo e l'altro saltiamo un mese (gennaio e aprile): le etichette dipendono
+# dai guasti dei 30 giorni dopo, che non devono cadere nel periodo del gruppo successivo
 PERIODI = {
     "train": ("2025-07-31", "2025-12-31"),
     "val": ("2026-02-01", "2026-03-31"),
-    "test": ("2026-04-01", "2026-05-31"),
+    "test": ("2026-05-01", "2026-05-31"),
 }
 
 # Nel training ci sono circa 1000 righe negative per ogni positiva: ne teniamo il 5%
